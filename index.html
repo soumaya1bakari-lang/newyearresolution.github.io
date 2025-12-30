@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Surprise</title>
+
+<style>
+    body {
+        margin: 0;
+        background: black;
+        color: white;
+        font-family: Arial, sans-serif;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    video {
+        max-width: 100%;
+        max-height: 100%;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .boom {
+        font-size: 4rem;
+        font-weight: bold;
+        color: red;
+    }
+
+    .text {
+        font-size: 2.4rem;
+        line-height: 1.4;
+    }
+
+    #start {
+        font-size: 2rem;
+        opacity: 0.85;
+        cursor: pointer;
+    }
+
+    .sql {
+        font-family: "Courier New", monospace;
+        font-size: 1.8rem;
+        text-align: left;
+        white-space: pre-line;
+    }
+</style>
+</head>
+<body>
+
+<!-- START -->
+<div id="start">
+    Click to start 👀
+</div>
+
+<!-- VIDEO -->
+<video id="video" class="hidden" playsinline controls>
+    <source src="video.mp4" type="video/mp4">
+</video>
+
+<!-- BOOM -->
+<div id="boom" class="boom hidden">
+    BOOOOOOM 💥
+</div>
+
+<!-- QUESTION -->
+<div id="question" class="text hidden">
+    I want you to be in my 2026.<br>
+    Will you let me be in your 2026?
+</div>
+
+<!-- SQL DECISION -->
+<div id="joke" class="sql hidden">
+-- Decision required
+
+INSERT INTO future (us, year)
+VALUES ('together', 2026);
+
+-- If YES → text me: COMMIT;
+-- If NO  → text me: ROLLBACK;
+</div>
+
+<script>
+const start = document.getElementById("start");
+const video = document.getElementById("video");
+const boom = document.getElementById("boom");
+const question = document.getElementById("question");
+const joke = document.getElementById("joke");
+
+// Click to start (sound enabled)
+start.addEventListener("click", () => {
+    start.classList.add("hidden");
+    video.classList.remove("hidden");
+    video.currentTime = 0;
+    video.play();
+});
+
+// After video ends
+video.addEventListener("ended", () => {
+    video.classList.add("hidden");
+
+    setTimeout(() => {
+        boom.classList.remove("hidden");
+
+        setTimeout(() => {
+            boom.classList.add("hidden");
+
+            setTimeout(() => {
+                question.classList.remove("hidden");
+
+                setTimeout(() => {
+                    question.classList.add("hidden");
+
+                    setTimeout(() => {
+                        joke.classList.remove("hidden");
+                    }, 800);
+
+                }, 3000);
+
+            }, 800);
+
+        }, 1500);
+
+    }, 300);
+});
+</script>
+
+</body>
+</html>
